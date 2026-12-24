@@ -13,6 +13,9 @@ See [[Differentiation]] for the proposed **Saturday Promise Ledger**: evidence, 
 4. Customer changes date or party size; the memory record updates visibly.
 5. Operator dashboard lists conversation, current intent, confirmed facts, unresolved question, and next action.
 
+## Guest continuity
+The storefront can run with browser storage blocked. A reload can start a new guest session, so use a browser with storage enabled for the repeat-customer demo. Server records remain in place.
+
 ## Demo scenarios
 - Out-of-hours missed enquiry creates a callback item.
 - Three enquiries arrive while staff are busy; queue remains visible.

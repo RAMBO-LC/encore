@@ -4,10 +4,23 @@ const escape = value => String(value ?? '').replace(/[&<>"']/g, char => ({'&':'&
 const money = amount => new Intl.NumberFormat('en-IN',{style:'currency',currency:'INR',maximumFractionDigits:0}).format(amount);
 const prettyDay = day => new Date(day+'T12:00:00').toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'short'});
 const cities = {'Rishikesh':'rishikesh','Tehri':'tehri','Mussoorie':'mussoorie','Jaipur':'jaipur','Mount Abu':'mount-abu'};
+// Keep failed writes available on this page, ahead of any stale stored value.
+const pendingStorage = new Map();
 function saved(key, fallback) {
-  try {return JSON.parse(localStorage.getItem('adventure-'+key)) ?? fallback;} catch {return fallback;}
+  try {
+    const raw = pendingStorage.get(key) ?? localStorage.getItem('adventure-'+key);
+    return JSON.parse(raw) ?? fallback;
+  } catch {return fallback;}
 }
-function store(key,value){localStorage.setItem('adventure-'+key,JSON.stringify(value));}
+function store(key,value) {
+  const raw = JSON.stringify(value);
+  try {
+    localStorage.setItem('adventure-'+key,raw);
+    pendingStorage.delete(key);
+  } catch {
+    pendingStorage.set(key,raw);
+  }
+}
 function randomId() {
   if (crypto.randomUUID) return crypto.randomUUID();
   const bytes = crypto.getRandomValues(new Uint8Array(16));

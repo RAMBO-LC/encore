@@ -2,6 +2,8 @@
 
 From this directory, run `python3 server.py` and open [the customer storefront](http://127.0.0.1:8787/). The footer links to the [operator dashboard](http://127.0.0.1:8787/business.html). To use another port, pass it after the script name. Both views use the same local SQLite database. Opening index.html directly does not start the booking service.
 
+Enable browser storage to keep the guest identity and booking drafts across reloads. If the browser blocks storage or runs out of space, the storefront keeps unsaved changes in memory until the page reloads.
+
 ## Demo walkthrough
 
 1. Choose Rishikesh, then Ganga Whitewater Rafting. Pick a date and enter the group size and youngest age. Change from two guests to nine to see the availability check. Change the age to 14 to see the fictional minimum-age rule.
